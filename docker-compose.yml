@@ -1,0 +1,10 @@
+services:
+  goal-manager:
+    image: ${DOCKERHUB_USERNAME:-your-dockerhub-username}/goal-manager:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: goal-manager
+    ports:
+      - "8080:80"
+    restart: unless-stopped
